@@ -145,3 +145,23 @@ def test_health(client):
     resposta = client.get("/health")
     assert resposta.status_code == 200
     assert resposta.json() == {"status": "ok"}
+
+
+def test_criar_casa_duplicada_retorna_409(client):
+    """POST /casas com nome já cadastrado (Stark, do seed) -> 409."""
+    resposta = client.post(
+        "/casas",
+        json={"nome": "Stark", "lema": "O inverno está chegando", "regiao": "Norte"},
+    )
+    assert resposta.status_code == 409
+    assert resposta.json()["detail"] == "Casa já existe"
+
+
+def test_criar_casa_nova_retorna_201_e_repetir_retorna_409(client):
+    """POST /casas com nome novo -> 201; repetir o mesmo nome -> 409."""
+    dados = {"nome": "Greyjoy", "lema": "Nós não semeamos", "regiao": "Ilhas de Ferro"}
+    primeira = client.post("/casas", json=dados)
+    assert primeira.status_code == 201
+    assert primeira.json()["nome"] == "Greyjoy"
+    segunda = client.post("/casas", json=dados)
+    assert segunda.status_code == 409
