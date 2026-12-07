@@ -35,8 +35,6 @@ REM 5) Suba o servidor
 python -m uvicorn app.main:app --reload
 ```
 
-> Atalho: é só rodar `run.bat` — ele faz os passos 2 a 5 sozinho.
-
 Depois abra no navegador:
 
 - **API (mensagem de boas-vindas):** http://127.0.0.1:8000/health
