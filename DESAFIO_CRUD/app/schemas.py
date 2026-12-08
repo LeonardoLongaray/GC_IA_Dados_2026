@@ -1,4 +1,5 @@
 # schemas.py — o formato dos dados que entram e saem da API.
+#
 # Por que separar do models.py? O modelo é a TABELA do banco. Os schemas
 # são o CONTRATO da API: o que o cliente pode enviar (Create/Update) e o
 # que ele recebe de volta (Read). Assim o `id` nunca é enviado na criação,
@@ -7,7 +8,7 @@
 from typing import Optional
 
 from pydantic import Field as PydanticField
-from sqlmodel import Field, SQLModel
+from sqlmodel import SQLModel
 
 
 class PersonagemCreate(SQLModel):
