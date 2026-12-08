@@ -14,7 +14,7 @@ casas ligadas a cada personagem e paginação na listagem.
 | `app/routers/personagens.py` | As 5 rotas do CRUD de personagens |
 | `app/routers/casas.py` | Rotas das casas (Nível 3) |
 | `app/seed.py` | 11 personagens iniciais (Arya, Jon, Tyrion, Daenerys...) |
-| `tests/` | Testes automatizados com pytest (14 testes) |
+| `tests/` | Testes automatizados com pytest (16 testes) |
 
 ## Como instalar e rodar (Windows CMD)
 
@@ -118,7 +118,7 @@ A API devolve **422** quando:
 | Método | Rota | O que faz |
 | --- | --- | --- |
 | GET | `/casas` | Lista as casas (nome, lema, região) |
-| POST | `/casas` | Cria uma casa (201) |
+| POST | `/casas` | Cria uma casa (201, 409 se o nome já existir) |
 
 Exemplo — `POST /casas`:
 
