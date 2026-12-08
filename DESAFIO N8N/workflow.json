@@ -1,1 +1,170 @@
-PLACEHOLDER
+{
+  "name": "Resumo avisos e-mail da faculdade",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ce475bfa-404f-4241-b300-d869350060eb",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "filters": {
+          "readStatus": "unread",
+          "receivedAfter": "={{ $now.minus(1, 'days').toISO() }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "f40bed79-8e3c-41e8-ae1f-70ed0a748ae0",
+      "name": "Get many messages",
+      "webhookId": "a3503cf0-b904-4dfe-9444-15e7ff3ba0e7",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WjAXrJlxlOeafIiC",
+          "name": "Gmail account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Você receberá avisos da faculdade vindos por e-mail. Resuma em português brasileiro (pt-BR) cada aviso em 1-2 linhas, informando remetente, assunto, data/prazo e ação necessária quando houver. Ignore promoções, spam e e-mails pessoais ou que não sejam avisos da faculdade. Se não houver avisos da faculdade, responda exatamente: Nenhum aviso novo nas últimas 24 horas. Não invente prazos nem informações que não estejam no e-mail. E-mails recebidos: {{  $input.all().map(item => 'Remetente: ' + (item.json.From || '') + ' | Assunto: ' + (item.json.Subject || '') + ' | Data (internalDate): ' + (item.json.internalDate || '') + ' | Trecho/corpo (snippet): ' + (item.json.snippet || '')).join(' --- ') }} }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "f734a0f2-0ace-44e0-b74e-4fe8cbce8c3c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        288,
+        208
+      ],
+      "id": "a0e22dd9-defd-4437-af92-b64e37600e5f",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "70dqjZWsO4aTAyvZ",
+          "name": "Groq n8n-gpt-oss-120b"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "leonardo.longaray.5@gmail.com",
+        "subject": "Resumo dos avisos da faculdade",
+        "emailType": "text",
+        "message": "={{  $json.output }} ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        768,
+        0
+      ],
+      "id": "8cea8343-f378-4e33-bbc5-dc5145199fd5",
+      "name": "Send a message",
+      "webhookId": "52384176-7de4-4f5b-8ba1-420347409b36",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "WjAXrJlxlOeafIiC",
+          "name": "Gmail account 7"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get many messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "America/Sao_Paulo",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "166b0c9d-8a38-4310-a3a8-d99976f2cbe0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c4b67600add0dc4ac4ba8fec867340de1e7f0b6fd28ac63f05676b4cf3f51781"
+  },
+  "id": "skxpITzPrBQuaVTT",
+  "tags": []
+}
