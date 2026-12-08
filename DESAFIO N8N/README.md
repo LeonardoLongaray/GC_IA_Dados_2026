@@ -1,0 +1,17 @@
+# Desafio n8n — Resumo avisos e-mail da faculdade
+
+Automação no n8n que resume todo dia, às 7h00, os avisos da faculdade recebidos
+por e-mail (IFRS), usando IA (Groq `openai/gpt-oss-120b`).
+
+**Atividade:** Atividade n8n — Desafio Richas (Instituto Caldeira, trilha IA e Dados)
+
+## Arquivos
+
+- [`documentacao.md`](./documentacao.md) — documentação descritiva completa
+  (problema, fluxo nó por nó, validação, limitações e próximos passos)
+- [`workflow.json`](./workflow.json) — código completo do fluxo (exportação JSON do n8n)
+- [`prints/`](./prints/) — prints da automação (canvas, cada nó, execuções e settings)
+
+> ⚠️ **Status em 08/12/2026:** fluxo montado e salvo, mas **inativo, sem nenhuma
+> execução registrada, sem credencial do Gmail e sem nó de envio**. As pendências
+> estão detalhadas na seção 7 de `documentacao.md`.
