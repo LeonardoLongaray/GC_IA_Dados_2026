@@ -1,8 +1,3 @@
-# conftest.py — prepara um banco temporário para cada teste.
-#
-# Cada teste roda com um banco SQLite novinho (arquivo temporário),
-# já com os dados iniciais (seed). Assim um teste nunca interfere no outro.
-
 import pytest
 from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine
@@ -27,7 +22,7 @@ def client_fixture(tmp_path):
         with Session(engine) as session:
             yield session
 
-    # Troca a sessão real pela sessão do banco temporário.
+
     app.dependency_overrides[get_session] = get_session_override
     with TestClient(app) as client:
         yield client

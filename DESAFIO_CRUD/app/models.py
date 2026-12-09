@@ -1,8 +1,3 @@
-# models.py — as tabelas do banco, definidas com SQLModel.
-#
-# SQLModel é uma mistura de Pydantic + SQLAlchemy: a mesma classe define
-# a tabela do banco E valida os dados que entram/saem da API.
-
 from typing import Optional
 
 from sqlmodel import Field, Relationship, SQLModel
@@ -14,11 +9,11 @@ class Casa(SQLModel, table=True):
     __tablename__ = "casas"
 
     id: Optional[int] = Field(default=None, primary_key=True)
-    nome: str = Field(index=True, unique=True)  # ex.: "Stark" (sem repetir)
-    lema: str = ""                              # ex.: "O inverno está chegando"
-    regiao: str = ""                            # ex.: "Norte"
+    nome: str = Field(index=True, unique=True)
+    lema: str = ""
+    regiao: str = ""
 
-    # Relação reversa: uma casa tem vários personagens.
+
     personagens: list["Personagem"] = Relationship(back_populates="casa_obj")
 
 
@@ -28,13 +23,13 @@ class Personagem(SQLModel, table=True):
     __tablename__ = "personagens"
 
     id: Optional[int] = Field(default=None, primary_key=True)
-    nome: str = Field(index=True)          # obrigatório
+    nome: str = Field(index=True)
     casa_id: Optional[int] = Field(default=None, foreign_key="casas.id")
-    titulo: str = ""                       # ex.: "Ninguém"
-    idade: int = Field(default=0, ge=0)    # ge=0: idade nunca pode ser negativa
-    vivo: bool = True                      # True = vivo, False = morto
+    titulo: str = ""
+    idade: int = Field(default=0, ge=0)
+    vivo: bool = True
 
-    # Relação: cada personagem pertence a uma casa.
+
     casa_obj: Optional[Casa] = Relationship(back_populates="personagens")
 
     @property

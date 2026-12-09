@@ -1,7 +1,3 @@
-# main.py — ponto de entrada da API "A Cidadela de Westeros".
-# Para rodar:  uvicorn app.main:app --reload
-# Documentação: http://127.0.0.1:8000/docs
-
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlmodel import Session

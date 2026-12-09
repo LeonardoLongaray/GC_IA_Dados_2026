@@ -1,9 +1,3 @@
-# test_personagens.py — testes automatizados do CRUD de personagens.
-#
-# Para rodar:  pytest -v
-# Cada teste usa o banco temporário do conftest.py.
-
-# Dados de um personagem válido (usado nos testes de criação).
 NOVO_PERSONAGEM = {
     "nome": "Gendry Baratheon",
     "casa": "Baratheon",
@@ -42,7 +36,7 @@ def test_listar_personagens_com_paginacao(client):
     segunda = client.get("/personagens?offset=3&limit=3").json()
     assert len(primeira) == 3
     assert len(segunda) == 3
-    # As páginas não podem ter o mesmo personagem.
+
     ids_primeira = {p["id"] for p in primeira}
     ids_segunda = {p["id"] for p in segunda}
     assert ids_primeira.isdisjoint(ids_segunda)
@@ -74,7 +68,7 @@ def test_atualizar_personagem(client):
     dados = resposta.json()
     assert dados["idade"] == 25
     assert dados["titulo"] == "Senhor de Ponta Tempestade"
-    assert dados["nome"] == "Gendry Baratheon"  # o resto não mudou
+    assert dados["nome"] == "Gendry Baratheon"
 
 
 def test_atualizar_personagem_inexistente_retorna_404(client):

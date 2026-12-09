@@ -1,11 +1,3 @@
-# routers/personagens.py — as 5 rotas do CRUD de personagens.
-#
-# POST   /personagens      -> cria (201) / dados inválidos (422)
-# GET    /personagens      -> lista com paginação (offset/limit)
-# GET    /personagens/{id} -> um só (404 se não existir)
-# PUT    /personagens/{id} -> edita (404 se não existir)
-# DELETE /personagens/{id} -> exclui (204) (404 se não existir)
-
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, select
 
@@ -32,7 +24,7 @@ def _to_read(personagem: Personagem) -> PersonagemRead:
     return PersonagemRead(
         id=personagem.id,
         nome=personagem.nome,
-        casa=personagem.casa,  # nome da casa, vindo da relação
+        casa=personagem.casa,
         casa_id=personagem.casa_id,
         titulo=personagem.titulo,
         idade=personagem.idade,
@@ -69,8 +61,8 @@ def criar_personagem(
 
 @router.get("", response_model=list[PersonagemRead])
 def listar_personagens(
-    offset: int = 0,  # paginação: quantos registros pular
-    limit: int = 10,  # paginação: quantos registros trazer (máx. 100)
+    offset: int = 0,
+    limit: int = 10,
     session: Session = Depends(get_session),
 ):
     """Lista personagens com paginação. Ex.: /personagens?offset=10&limit=5."""
@@ -98,7 +90,7 @@ def atualizar_personagem(
     """Edita um personagem. Só muda os campos enviados. Id inexistente -> 404."""
     personagem = _get_or_404(session, personagem_id)
 
-    # `exclude_unset=True`: só traz os campos que o cliente enviou.
+
     atualizacoes = dados.model_dump(exclude_unset=True)
     if "casa" in atualizacoes:
         casa = _get_or_create_casa(session, atualizacoes.pop("casa"))

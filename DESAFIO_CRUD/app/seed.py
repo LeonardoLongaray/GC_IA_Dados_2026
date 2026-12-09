@@ -1,13 +1,8 @@
-# seed.py — dados iniciais (fictícios) da Cidadela.
-#
-# Roda uma vez, na primeira inicialização: se o banco já tiver
-# personagens, não insere nada de novo (não duplica).
-
 from sqlmodel import Session, select
 
 from app.models import Casa, Personagem
 
-# Casas conhecidas: nome -> (lema, região)
+
 CASAS_SEED = {
     "Stark": ("O inverno está chegando", "Norte"),
     "Lannister": ("Ouça-me rugir", "Terras Ocidentais"),
@@ -17,7 +12,7 @@ CASAS_SEED = {
     "Tarth": ("A luz do sol", "Tarth"),
 }
 
-# Personagens iniciais: (nome, casa, título, idade, vivo)
+
 PERSONAGENS_SEED = [
     ("Arya Stark", "Stark", "Ninguém", 18, True),
     ("Jon Snow", "Stark", "Rei do Norte", 23, True),
@@ -38,7 +33,7 @@ def seed_db(session: Session) -> int:
 
     Retorna quantos personagens foram inseridos (0 se já havia dados).
     """
-    # Se já existe algum personagem, não faz nada (evita duplicar).
+
     if session.exec(select(Personagem)).first() is not None:
         return 0
 
@@ -47,7 +42,7 @@ def seed_db(session: Session) -> int:
         casa = Casa(nome=nome, lema=lema, regiao=regiao)
         session.add(casa)
         casas[nome] = casa
-    session.commit()  # precisa do commit para as casas ganharem id
+    session.commit()
 
     for nome, casa_nome, titulo, idade, vivo in PERSONAGENS_SEED:
         session.add(

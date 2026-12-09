@@ -1,8 +1,3 @@
-# routers/casas.py — rotas das casas (Nível 3 / bônus).
-#
-# GET  /casas -> lista as casas cadastradas
-# POST /casas -> cria uma casa (201) / nome duplicado (409)
-
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, select
 
